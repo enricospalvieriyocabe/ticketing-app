@@ -5,8 +5,8 @@ import os
 
 LABEL = "no-ticket/rumore"
 QUERIES = (
-    ("leone1947apparel.com", '"Payment error"'),
-    ("carrerajeans.com", '"Grazie per il tuo ordine"'),
+    'in:inbox from:leone1947apparel.com subject:"Payment error"',
+    'in:inbox from:carrerajeans.com subject:"Grazie per il tuo ordine"',
 )
 
 
@@ -23,8 +23,9 @@ def chunks(items, size):
         yield items[i : i + size]
 
 
-def search(mailbox, sender, subject):
-    typ, data = mailbox.uid("SEARCH", "FROM", sender, "SUBJECT", subject)
+def search(mailbox, query):
+    mailbox.literal = query.encode()
+    typ, data = mailbox.uid("SEARCH", "CHARSET", "UTF-8", "X-GM-RAW")
     if typ != "OK" or not data or not data[0]:
         return []
     return data[0].split()
@@ -49,15 +50,14 @@ def move(mailbox, uids):
 def main():
     mailbox = imaplib.IMAP4_SSL("imap.gmail.com", 993)
     mailbox.login("ticket@yocabe.com", password())
-    typ, _ = mailbox.create(LABEL)
-    print("CREATE", typ)
-    mailbox.select("INBOX")
+    mailbox.create(LABEL)
+    mailbox.select('"[Gmail]/Tutti i messaggi"')
     total = 0
-    for sender, subject in QUERIES:
-        uids = search(mailbox, sender, subject)
+    for query in QUERIES:
+        uids = search(mailbox, query)
         count = move(mailbox, uids)
         total += count
-        print(f"{count} {sender} {subject}")
+        print(f"{count} {query}")
     print("MOVED", total)
     mailbox.logout()
 
