@@ -1,0 +1,13 @@
+[Unit]
+Description=Move known noise mail every 5 minutes
+Requires=yoc-ticketing-move-noise-mail.service
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=30s
+Unit=yoc-ticketing-move-noise-mail.service
+Persistent=true
+
+[Install]
+WantedBy=timers.target

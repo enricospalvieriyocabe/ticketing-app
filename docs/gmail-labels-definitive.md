@@ -104,8 +104,11 @@ Cartella unica per le email che non sono un caso da lavorare: `no-ticket/rumore`
 | Label | Filtro | Inbox | Letta |
 |-------|--------|-------|-------|
 | `no-ticket/rumore` | `from:leone1947apparel.com subject:"Payment error"` | esce | sì |
+| `no-ticket/rumore` | `from:carrerajeans.com subject:"Grazie per il tuo ordine"` | esce | sì |
 
-Decisione Enrico, 17 dicembre 2026: i Payment error di Leone 1947 Apparel sono rumore. Si spostano in questa cartella e si segnano già letti. La cartella vale anche per il rumore che decideremo dopo, non solo per Leone.
+Decisione Enrico, 17 dicembre 2026: i Payment error di Leone 1947 Apparel e le conferme d’ordine Carrera («Grazie per il tuo ordine») sono rumore. Si spostano in questa cartella e si segnano già letti. La cartella vale anche per il rumore che decideremo dopo.
+
+Le prossime non le sposta Gmail da solo. Ogni 5 minuti il timer `yoc-ticketing-move-noise-mail` applica le due regole sopra.
 
 ---
 

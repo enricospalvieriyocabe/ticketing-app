@@ -1,0 +1,16 @@
+[Unit]
+Description=Move known noise mail out of the ticket inbox
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/var/www/yoc-ticketing
+Environment=TICKETING_ROOT=/var/www/yoc-ticketing
+ExecStart=/var/www/yoc-ticketing/scripts/move-noise-mail.sh
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
