@@ -1,12 +1,20 @@
-"""Sposta il rumore noto da inbox a no-ticket/rumore e lo segna letto."""
+"""Toglie dall'inbox le mail che non diventano ticket e le segna lette."""
 
 import imaplib
 import os
 
-LABEL = "no-ticket/rumore"
-QUERIES = (
-    'in:inbox from:leone1947apparel.com subject:"Payment error"',
-    'in:inbox from:carrerajeans.com subject:"Grazie per il tuo ordine"',
+RULES = (
+    (
+        "no-ticket/rumore",
+        (
+            'in:inbox from:leone1947apparel.com subject:"Payment error"',
+            'in:inbox from:carrerajeans.com subject:"Grazie per il tuo ordine"',
+        ),
+    ),
+    (
+        "no-ticket/corrieri/prenotazioni",
+        ('in:inbox subject:"Codice Prenotazione ritiro"',),
+    ),
 )
 
 
@@ -31,12 +39,12 @@ def search(mailbox, query):
     return data[0].split()
 
 
-def move(mailbox, uids):
+def move(mailbox, label, uids):
     moved = 0
     for group in chunks(uids, 40):
         seq = b",".join(group)
         for command, value in (
-            ("+X-GM-LABELS", f"({LABEL})"),
+            ("+X-GM-LABELS", f"({label})"),
             ("-X-GM-LABELS", r"(\Inbox)"),
             ("+FLAGS", r"(\Seen)"),
         ):
@@ -50,14 +58,16 @@ def move(mailbox, uids):
 def main():
     mailbox = imaplib.IMAP4_SSL("imap.gmail.com", 993)
     mailbox.login("ticket@yocabe.com", password())
-    mailbox.create(LABEL)
+    for label, _queries in RULES:
+        mailbox.create(label)
     mailbox.select('"[Gmail]/Tutti i messaggi"')
     total = 0
-    for query in QUERIES:
-        uids = search(mailbox, query)
-        count = move(mailbox, uids)
-        total += count
-        print(f"{count} {query}")
+    for label, queries in RULES:
+        for query in queries:
+            uids = search(mailbox, query)
+            count = move(mailbox, label, uids)
+            total += count
+            print(f"{count} -> {label} | {query}")
     print("MOVED", total)
     mailbox.logout()
 

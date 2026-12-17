@@ -108,7 +108,17 @@ Cartella unica per le email che non sono un caso da lavorare: `no-ticket/rumore`
 
 Decisione Enrico, 17 dicembre 2026: i Payment error di Leone 1947 Apparel e le conferme d’ordine Carrera («Grazie per il tuo ordine») sono rumore. Si spostano in questa cartella e si segnano già letti. La cartella vale anche per il rumore che decideremo dopo.
 
-Le prossime non le sposta Gmail da solo. Ogni 5 minuti il timer `yoc-ticketing-move-noise-mail` applica le due regole sopra.
+Le prossime non le sposta Gmail da solo. Ogni 5 minuti il timer `yoc-ticketing-move-noise-mail` applica queste regole.
+
+## Prenotazioni ritiro corriere
+
+Cartella `no-ticket/corrieri/prenotazioni`. Non diventano ticket.
+
+| Label | Filtro | Inbox | Letta |
+|-------|--------|-------|-------|
+| `no-ticket/corrieri/prenotazioni` | `subject:"Codice Prenotazione ritiro"` | esce | sì |
+
+Decisione Enrico, 17 dicembre 2026: le conferme di prenotazione ritiro (Poste, codice CP…) si archiviano qui, già lette. Lo stesso timer le sposta ogni 5 minuti.
 
 ---
 
