@@ -130,6 +130,16 @@ Cartella `no-ticket/zalando/prezzi-bloccati`. Non diventano ticket.
 
 Decisione Enrico, 17 dicembre 2026: «Price updates have been blocked» è un no-ticket Zalando. Si sposta qui, già letta. Lo stesso timer, ogni 5 minuti.
 
+## Amazon — ordine venduto
+
+Cartella `no-ticket/amazon/venduto`. Non diventano ticket.
+
+| Label | Filtro | Inbox | Letta |
+|-------|--------|-------|-------|
+| `no-ticket/amazon/venduto` | `from:seller-notification@amazon.it subject:"Venduto, spedizione immediata"` | esce | sì |
+
+Decisione Enrico, 17 dicembre 2026: la notifica «Venduto, spedizione immediata» è un no-ticket Amazon. Si sposta qui, già letta. Lo stesso timer, ogni 5 minuti.
+
 ---
 
 ## Solo vista — NO ingest (opzionale)

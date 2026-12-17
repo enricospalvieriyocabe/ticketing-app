@@ -19,6 +19,10 @@ RULES = (
         "no-ticket/zalando/prezzi-bloccati",
         ('in:inbox subject:"Price updates have been blocked"',),
     ),
+    (
+        "no-ticket/amazon/venduto",
+        ('in:inbox from:seller-notification@amazon.it subject:"Venduto, spedizione immediata"',),
+    ),
 )
 
 
