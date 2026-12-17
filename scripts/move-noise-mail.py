@@ -15,6 +15,10 @@ RULES = (
         "no-ticket/corrieri/prenotazioni",
         ('in:inbox subject:"Codice Prenotazione ritiro"',),
     ),
+    (
+        "no-ticket/zalando/prezzi-bloccati",
+        ('in:inbox subject:"Price updates have been blocked"',),
+    ),
 )
 
 

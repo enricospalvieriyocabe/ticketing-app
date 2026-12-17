@@ -120,6 +120,16 @@ Cartella `no-ticket/corrieri/prenotazioni`. Non diventano ticket.
 
 Decisione Enrico, 17 dicembre 2026: le conferme di prenotazione ritiro (Poste, codice CP…) si archiviano qui, già lette. Lo stesso timer le sposta ogni 5 minuti.
 
+## Zalando — prezzi bloccati
+
+Cartella `no-ticket/zalando/prezzi-bloccati`. Non diventano ticket.
+
+| Label | Filtro | Inbox | Letta |
+|-------|--------|-------|-------|
+| `no-ticket/zalando/prezzi-bloccati` | `subject:"Price updates have been blocked"` | esce | sì |
+
+Decisione Enrico, 17 dicembre 2026: «Price updates have been blocked» è un no-ticket Zalando. Si sposta qui, già letta. Lo stesso timer, ogni 5 minuti.
+
 ---
 
 ## Solo vista — NO ingest (opzionale)
