@@ -15,15 +15,33 @@ export function parseTicketNumberQuery(query: string): number | null {
   return numeric;
 }
 
-function ticketNumberMatches(
-  ticketNumber: number | string | null | undefined,
-  queryNumber: number
+export function ticketMatchesTicketNumberQuery(
+  ticket: { ticket_number?: number | string | null },
+  query: string
 ): boolean {
-  if (ticketNumber === null || ticketNumber === undefined || ticketNumber === "") {
-    return false;
-  }
-  const numeric = Number(ticketNumber);
+  const trimmed = query.trim();
+  if (!trimmed) return true;
+  const queryNumber = parseTicketNumberQuery(trimmed);
+  if (queryNumber == null) return false;
+  const numeric = Number(ticket.ticket_number);
   return Number.isFinite(numeric) && numeric === queryNumber;
+}
+
+export function ticketMatchesOrderQuery(
+  ticket: {
+    title?: string | null;
+    description?: string | null;
+    order_reference?: string | null;
+  },
+  query: string
+): boolean {
+  const normalizedQuery = normalizeSearchText(query).replace(/^#/, "");
+  if (!normalizedQuery) return true;
+  const parsed = parseTicketContent(ticket);
+  const refs = [ticket.order_reference, parsed.orderReference]
+    .map((value) => normalizeSearchText(value).replace(/^#/, ""))
+    .filter(Boolean);
+  return refs.some((ref) => ref === normalizedQuery);
 }
 
 /** Campi testuali usati dalla ricerca libera in dashboard. */
@@ -35,7 +53,6 @@ export function getTicketSearchHaystack(ticket: {
   delivery_info?: string | null;
   documents_note?: string | null;
   case_type?: string | null;
-  ticket_number?: number | string | null;
 }): string {
   const parsed = parseTicketContent(ticket);
 
@@ -64,11 +81,6 @@ export function ticketMatchesSearchQuery(
 ): boolean {
   const normalizedQuery = normalizeSearchText(query);
   if (!normalizedQuery) return true;
-
-  const queryNumber = parseTicketNumberQuery(query);
-  if (queryNumber != null && ticketNumberMatches(ticket.ticket_number, queryNumber)) {
-    return true;
-  }
 
   const haystack = getTicketSearchHaystack(ticket);
   return haystack.includes(normalizedQuery);

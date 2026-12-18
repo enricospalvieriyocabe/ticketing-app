@@ -19,7 +19,11 @@ import {
   getCategoryFormTemplate,
   validateCategoryTicketForm,
 } from "@/lib/ticket-form-templates";
-import { ticketMatchesSearchQuery } from "@/lib/ticket-search";
+import {
+  ticketMatchesOrderQuery,
+  ticketMatchesSearchQuery,
+  ticketMatchesTicketNumberQuery,
+} from "@/lib/ticket-search";
 import { useTicketConfig } from "@/lib/use-ticket-config";
 import { parseTicketContent } from "@/lib/ticket-content";
 import { formatTicketNumber } from "@/lib/ticket-number";
@@ -114,6 +118,8 @@ export default function Home() {
   const [filterOpenedBy, setFilterOpenedBy] = useState("all");
   const [filterCompany, setFilterCompany] = useState("all");
   const [filterSearchQuery, setFilterSearchQuery] = useState("");
+  const [filterTicketNumber, setFilterTicketNumber] = useState("");
+  const [filterOrderReference, setFilterOrderReference] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [handoffNote, setHandoffNote] = useState("");
@@ -1443,7 +1449,9 @@ export default function Home() {
   }
 
   const myAssignedTickets = tickets.filter(
-    (ticket) => ticket.assigned_to === user?.id && ticket.status === "assigned"
+    (ticket) =>
+      ticket.assigned_to === user?.id &&
+      (ticket.status === "assigned" || ticket.status === "open")
   );
   
   const myInProgressTickets = tickets.filter(
@@ -1487,7 +1495,12 @@ export default function Home() {
       (filterCompany === "none" && !openerCompany) ||
       openerCompany === filterCompany;
 
-    const matchSearch = ticketMatchesSearchQuery(t, filterSearchQuery);
+    const preciseLookup =
+      filterTicketNumber.trim() !== "" || filterOrderReference.trim() !== "";
+    const matchSearch =
+      preciseLookup || ticketMatchesSearchQuery(t, filterSearchQuery);
+    const matchTicketNumber = ticketMatchesTicketNumberQuery(t, filterTicketNumber);
+    const matchOrder = ticketMatchesOrderQuery(t, filterOrderReference);
 
     return (
       matchCategory &&
@@ -1496,7 +1509,9 @@ export default function Home() {
       matchAssigned &&
       matchOpenedBy &&
       matchCompany &&
-      matchSearch
+      matchSearch &&
+      matchTicketNumber &&
+      matchOrder
     );
   });
 
@@ -1549,6 +1564,8 @@ export default function Home() {
     filterOpenedBy !== "all",
     filterCompany !== "all",
     filterSearchQuery.trim() !== "",
+    filterTicketNumber.trim() !== "",
+    filterOrderReference.trim() !== "",
   ].filter(Boolean).length;
 
   function resetTicketFilters() {
@@ -1559,10 +1576,14 @@ export default function Home() {
     setFilterOpenedBy("all");
     setFilterCompany("all");
     setFilterSearchQuery("");
+    setFilterTicketNumber("");
+    setFilterOrderReference("");
   }
   
   const assignedTickets = sortTicketsOldestFirst(
-    filteredTickets.filter((t) => t.status === "assigned")
+    filteredTickets.filter(
+      (t) => t.status === "assigned" || (t.status === "open" && Boolean(t.assigned_to))
+    )
   );
 
   const inProgressTickets = sortTicketsOldestFirst(
@@ -1820,9 +1841,29 @@ export default function Home() {
                   <span className="mb-1 block font-semibold">Ricerca libera</span>
                   <input
                     className="w-full rounded border p-2 text-black"
-                    placeholder="Cerca per numero ticket, titolo, descrizione, ordine, spedizione, documenti..."
+                    placeholder="Cerca in titolo, descrizione, ordine, spedizione, documenti..."
                     value={filterSearchQuery}
                     onChange={(e) => setFilterSearchQuery(e.target.value)}
+                  />
+                </label>
+
+                <label className="block text-sm text-black">
+                  <span className="mb-1 block font-semibold">Numero ticket</span>
+                  <input
+                    className="w-full rounded border p-2 text-black"
+                    placeholder="1448"
+                    value={filterTicketNumber}
+                    onChange={(e) => setFilterTicketNumber(e.target.value)}
+                  />
+                </label>
+
+                <label className="block text-sm text-black">
+                  <span className="mb-1 block font-semibold">Numero ordine</span>
+                  <input
+                    className="w-full rounded border p-2 text-black"
+                    placeholder="ayou-139-373784744"
+                    value={filterOrderReference}
+                    onChange={(e) => setFilterOrderReference(e.target.value)}
                   />
                 </label>
 
