@@ -1820,7 +1820,7 @@ export default function Home() {
                   <span className="mb-1 block font-semibold">Ricerca libera</span>
                   <input
                     className="w-full rounded border p-2 text-black"
-                    placeholder="Cerca in titolo, descrizione, ordine, spedizione, documenti..."
+                    placeholder="Cerca per numero ticket, titolo, descrizione, ordine, spedizione, documenti..."
                     value={filterSearchQuery}
                     onChange={(e) => setFilterSearchQuery(e.target.value)}
                   />
